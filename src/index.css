@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== GLOBAL ===== */
+body {
+  background-color: #020617;
+  color: white;
+  margin: 0;
+}
+
+/* ===== 3D CAROUSEL ===== */
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  margin-bottom: 30px;
+}
+
+.carousel {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  width: 190px;
+  height: 210px;
+  perspective: 800px;
+  transform: translate(-50%, -50%);
+}
+
+.carousel-content {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(-182px);
+  animation: carousel 10s infinite cubic-bezier(1, 0.015, 0.295, 1.225);
+}
+
+.carousel-item {
+  position: absolute;
+  width: 600px;
+  height: 240px;
+  border-radius: 14px;
+  background-image: var(--img);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Faces */
+.carousel-item.cricket {
+  transform: rotateY(0deg) translateZ(182px);
+}
+
+.carousel-item.football {
+  transform: rotateY(120deg) translateZ(182px);
+}
+
+.carousel-item.tennis {
+  transform: rotateY(240deg) translateZ(182px);
+}
+
+/* Animation */
+@keyframes carousel {
+  0%, 17.5% {
+    transform: translateZ(-182px) rotateY(0deg);
+  }
+  27.5%, 45% {
+    transform: translateZ(-182px) rotateY(-120deg);
+  }
+  55%, 72.5% {
+    transform: translateZ(-182px) rotateY(-240deg);
+  }
+  82.5%, 100% {
+    transform: translateZ(-182px) rotateY(-360deg);
+  }
+}
+
